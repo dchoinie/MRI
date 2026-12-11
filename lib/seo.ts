@@ -321,8 +321,8 @@ export function businessJsonLd() {
       "@type": "City",
       name,
     })),
-    // TODO(MRI): add Google Business, Facebook etc. profile URLs once known (content question 17).
-    // sameAs: [],
+    // Profiles that are also MRI. TODO(MRI): add the Google Business Profile URL once known.
+    sameAs: Object.values(company.social),
     ...(company.foundedYear && { foundingDate: String(company.foundedYear) }),
     ...(company.email && { email: company.email }),
   }

@@ -43,6 +43,10 @@ export const company = {
   // TODO(MRI): founding year (content question 1).
   foundedYear: null as number | null,
   credentials: ["Licensed, Bonded & Insured", "Lennox Authorized Dealer"],
+  /** Social profiles: shown in the footer and listed in the business structured data. */
+  social: {
+    facebook: "https://www.facebook.com/mechanicalresources",
+  },
   /** Rounded marketing figure; the old site lists 78 commercial clients. Bump as it grows. */
   clientsServed: "80+",
 } as const
