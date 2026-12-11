@@ -8,6 +8,7 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/service-area");
@@ -26,7 +27,7 @@ const knownTowns = [
 
 export default function ServiceAreaPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         current="Service Area"
         eyebrow="Service area"
@@ -41,7 +42,7 @@ export default function ServiceAreaPage() {
       />
       <Towns />
       <MapSection />
-    </>
+    </PageTransition>
   );
 }
 

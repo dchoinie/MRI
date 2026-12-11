@@ -12,6 +12,7 @@ import { DirectoryView, ProjectDirectory } from "@/components/projects/project-d
 import { company } from "@/lib/site-config";
 import { featuredClients, projectSectors, totalClients } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/projects");
@@ -20,12 +21,12 @@ const bidHref = "/commercial/request-a-bid";
 
 export default function ProjectsPage() {
   return (
-    <>
+    <PageTransition>
       <Header />
       <CaseStudies />
       <Directory />
       <Closing />
-    </>
+    </PageTransition>
   );
 }
 

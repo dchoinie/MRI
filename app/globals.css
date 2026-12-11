@@ -185,3 +185,57 @@
     @apply font-heading tracking-tight;
   }
 }
+/* ------------------------------------------------------------------ */
+/* Page transitions (components/site/page-transition.tsx).             */
+/* Old page fades out, new page fades in with a slight rise.           */
+/* ------------------------------------------------------------------ */
+
+::view-transition-old(.page-exit) {
+  animation: 120ms ease-in both page-fade-out;
+}
+
+::view-transition-new(.page-enter) {
+  animation: 220ms ease-out 80ms both page-fade-in;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* The header and mobile call bar stay put while the page changes under them. */
+::view-transition-group(site-header),
+::view-transition-group(mobile-action-bar) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(mobile-action-bar) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(mobile-action-bar) {
+  animation: none;
+}
+
+/* Clicks during a transition reach the live page instead of being swallowed. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Reduced motion: keep a plain, quick fade with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page-enter) {
+    animation: 150ms ease-out both page-fade-out reverse;
+  }
+}

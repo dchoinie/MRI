@@ -28,6 +28,7 @@ import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/residential/radiant-heating");
@@ -35,7 +36,7 @@ export const metadata: Metadata = pageMetadata("/residential/radiant-heating");
 // TODO(MRI): confirm radiant services offered, e.g. retrofits, garages, snow melt (content question 5).
 export default function RadiantHeatingPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/residential/radiant-heating")} />
       <Header />
       <HowItFeels />
@@ -43,7 +44,7 @@ export default function RadiantHeatingPage() {
       <Uponor />
       <Timing />
       <Questions />
-    </>
+    </PageTransition>
   );
 }
 

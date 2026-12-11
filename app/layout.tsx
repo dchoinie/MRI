@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Geist, Geist_Mono } from "next/font/google";
 
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { Analytics } from "@/components/site/analytics";
 import { JsonLd } from "@/components/site/json-ld";
 import { businessJsonLd, pages, siteUrl, titleSuffix } from "@/lib/seo";
 import { company } from "@/lib/site-config";
@@ -57,6 +58,11 @@ export const metadata: Metadata = {
   // verification: { google: "", other: { "msvalidate.01": "" } },
 }
 
+/** Mobile browser bar colour: matches the white site header. */
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -65,10 +71,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col pb-16 lg:pb-0">
         <JsonLd data={businessJsonLd()} />
+        {/* Keyboard and screen-reader users: hidden until it gets focus, the first Tab on any page. */}
+        <a
+          href="#main"
+          className="sr-only rounded-lg bg-ink px-5 py-3 font-semibold text-ink-foreground shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:outline-2 focus:outline-offset-2 focus:outline-brand"
+        >
+          Skip to main content
+        </a>
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        {/* tabIndex lets the skip link move focus here; scroll-mt clears the sticky header. */}
+        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
+          {children}
+        </main>
         <SiteFooter />
         <MobileActionBar />
+        <Analytics />
       </body>
     </html>
   );

@@ -20,6 +20,7 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/emergency");
@@ -27,7 +28,7 @@ export const metadata: Metadata = pageMetadata("/emergency");
 // TODO(MRI): who 24/7 service covers, any after-hours number or fee (content question 10).
 export default function EmergencyPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/emergency")} />
       <PageHeader
         current="Emergency Service"
@@ -68,7 +69,7 @@ export default function EmergencyPage() {
       <GasWarning />
       <Steps />
       <CanItWait />
-    </>
+    </PageTransition>
   );
 }
 

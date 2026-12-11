@@ -29,6 +29,7 @@ import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/service-agreements");
@@ -36,7 +37,7 @@ export const metadata: Metadata = pageMetadata("/commercial/service-agreements")
 // TODO(MRI): everything about plan contents, visit frequency and perks needs confirming (content question 14).
 export default function ServiceAgreementsPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/commercial/service-agreements")} />
       <Header />
       <TwoPaths />
@@ -45,7 +46,7 @@ export default function ServiceAgreementsPage() {
       <Benefits />
       <Testimonial />
       <Questions />
-    </>
+    </PageTransition>
   );
 }
 

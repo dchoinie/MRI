@@ -25,13 +25,14 @@ import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/residential/indoor-air-quality");
 
 export default function IndoorAirQualityPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/residential/indoor-air-quality")} />
       <Header />
       <TwoSeasons />
@@ -39,7 +40,7 @@ export default function IndoorAirQualityPage() {
       <FilterScale />
       <OneSystem />
       <Questions />
-    </>
+    </PageTransition>
   );
 }
 

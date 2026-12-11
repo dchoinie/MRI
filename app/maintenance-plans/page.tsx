@@ -20,6 +20,7 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/maintenance-plans");
@@ -27,7 +28,7 @@ export const metadata: Metadata = pageMetadata("/maintenance-plans");
 // TODO(MRI): what plans include, visit frequency, perks and pricing (content question 14).
 export default function MaintenancePlansPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/maintenance-plans")} />
       <PageHeader
         current="Maintenance Plans"
@@ -61,7 +62,7 @@ export default function MaintenancePlansPage() {
       />
       <Plan />
       <Business />
-    </>
+    </PageTransition>
   );
 }
 

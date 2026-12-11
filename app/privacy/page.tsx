@@ -4,6 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/privacy");
@@ -27,7 +28,43 @@ const sections = [
         <p>
           Like most websites, our hosting provider may also record basic technical information when
           you visit, such as your browser type and IP address.{" "}
-          <Tbd note="Hosting provider and whether analytics are used">Analytics TBD</Tbd>
+          <Tbd note="Name the hosting provider once chosen">Hosting TBD</Tbd>
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "analytics",
+    title: "Website analytics",
+    body: (
+      <>
+        <p>
+          We use Google Analytics to understand how people use this site, so we can improve it. It
+          tells us things like which pages are visited, how visitors found us, what kind of device
+          they use, their general area (such as the city), and which buttons they tap, for example
+          our phone number or the directions link. It doesn&apos;t tell us your name or contact
+          details.
+        </p>
+        <p>
+          Google processes this information under its own{" "}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-foreground underline"
+          >
+            privacy policy
+          </a>
+          . You can stop Google Analytics from collecting data about you with Google&apos;s{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-foreground underline"
+          >
+            opt-out browser add-on
+          </a>
+          , or by blocking cookies in your browser.
         </p>
       </>
     ),
@@ -60,9 +97,12 @@ const sections = [
     title: "Cookies",
     body: (
       <p>
-        This site doesn&apos;t use advertising cookies.{" "}
-        <Tbd note="Confirm once analytics or embeds are decided">Confirm before launch</Tbd> Pages
-        with an embedded Google Map may let Google set its own cookies when the map loads.
+        Google Analytics uses cookies to tell new visits from returning ones. This site
+        doesn&apos;t use advertising cookies.{" "}
+        <Tbd note="Stays true only if Google signals and ads features are left off in GA">
+          Confirm at GA setup
+        </Tbd>{" "}
+        Pages with an embedded Google Map may let Google set its own cookies when the map loads.
       </p>
     ),
   },
@@ -90,7 +130,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         current="Privacy Policy"
         eyebrow="Legal"
@@ -145,6 +185,6 @@ export default function PrivacyPage() {
           </article>
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

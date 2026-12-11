@@ -25,6 +25,7 @@ import { company } from "@/lib/site-config";
 import { projectSectors } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/plumbing");
@@ -33,7 +34,7 @@ const bidHref = "/commercial/request-a-bid";
 
 export default function CommercialPlumbingPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/commercial/plumbing")} />
       <Header />
       <Scope />
@@ -42,7 +43,7 @@ export default function CommercialPlumbingPage() {
       <Partnership />
       <Safety />
       <Related />
-    </>
+    </PageTransition>
   );
 }
 

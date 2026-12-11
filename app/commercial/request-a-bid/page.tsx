@@ -6,13 +6,14 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/request-a-bid");
 
 export default function RequestBidPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         variant="commercial"
         crumbs={[
@@ -92,6 +93,6 @@ export default function RequestBidPage() {
           </div>
         </Reveal>
       </section>
-    </>
+    </PageTransition>
   );
 }

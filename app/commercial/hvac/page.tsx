@@ -30,6 +30,7 @@ import { company } from "@/lib/site-config";
 import { projectSectors } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/hvac");
@@ -38,7 +39,7 @@ const bidHref = "/commercial/request-a-bid";
 
 export default function CommercialHvacPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/commercial/hvac")} />
       <Header />
       <Lifecycle />
@@ -46,7 +47,7 @@ export default function CommercialHvacPage() {
       <Downtime />
       <Maintenance />
       <Closing />
-    </>
+    </PageTransition>
   );
 }
 

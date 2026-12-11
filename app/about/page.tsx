@@ -21,20 +21,21 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
-    <>
+    <PageTransition>
       <Header />
       <Story />
       <Credentials />
       <Safety />
       <Brands />
       <People />
-    </>
+    </PageTransition>
   );
 }
 

@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { commercialNav, company } from "@/lib/site-config";
 import { featuredClients, projectSectors, sectorIcons, totalClients } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial");
@@ -17,7 +18,7 @@ const bidHref = "/commercial/request-a-bid";
 
 export default function CommercialPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         variant="commercial"
         current="Commercial"
@@ -39,7 +40,7 @@ export default function CommercialPage() {
       <Services />
       <Sectors />
       <Partner />
-    </>
+    </PageTransition>
   );
 }
 

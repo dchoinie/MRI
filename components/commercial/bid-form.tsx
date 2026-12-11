@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { CircleAlert, FileUp, LoaderCircle, Paperclip, Phone, Send, X } from "lucide-react";
 
 import { submitBid, type BidState } from "@/app/commercial/request-a-bid/actions";
@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tbd } from "@/components/site/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,11 @@ export function BidForm() {
   const v = state.values ?? {};
   const chosenTrades = v.trades ? v.trades.split(",") : [];
   const formKey = JSON.stringify(v);
+
+  // Analytics: count a successful bid request (fires once per successful submit).
+  useEffect(() => {
+    if (state.status === "success") trackEvent("bid_request", { form: "bid" });
+  }, [state]);
 
   return (
     <form action={formAction} key={formKey} noValidate className="space-y-10 font-sans">

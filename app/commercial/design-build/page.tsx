@@ -22,13 +22,14 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/commercial/design-build");
 
 export default function DesignBuildPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/commercial/design-build")} />
       <Header />
       <WhatChanges />
@@ -36,7 +37,7 @@ export default function DesignBuildPage() {
       <Budget />
       <GoodFit />
       <Closing />
-    </>
+    </PageTransition>
   );
 }
 

@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/careers");
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMetadata("/careers");
  */
 export default function CareersPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         crumbs={[
           { title: "Home", href: "/" },
@@ -70,6 +71,6 @@ export default function CareersPage() {
           </Link>
         </Reveal>
       </section>
-    </>
+    </PageTransition>
   );
 }

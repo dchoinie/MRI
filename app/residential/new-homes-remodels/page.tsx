@@ -31,13 +31,14 @@ import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/residential/new-homes-remodels");
 
 export default function NewHomesRemodelsPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/residential/new-homes-remodels")} />
       <Header />
       <ProjectTypes />
@@ -45,7 +46,7 @@ export default function NewHomesRemodelsPage() {
       <DecideEarly />
       <Builders />
       <Questions />
-    </>
+    </PageTransition>
   );
 }
 

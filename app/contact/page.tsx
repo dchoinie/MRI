@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { Tbd } from "@/components/site/section-heading";
 import { company, emergencyHref } from "@/lib/site-config";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/contact");
@@ -28,11 +29,11 @@ const address = `${company.address.street}, ${company.address.city}, ${company.a
 
 export default function ContactPage() {
   return (
-    <>
+    <PageTransition>
       <Header />
       <Main />
       <OtherWays />
-    </>
+    </PageTransition>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, CircleAlert, House, LoaderCircle, Phone, Send } from "lucide-react";
 
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Tbd } from "@/components/site/section-heading";
+import { trackEvent } from "@/lib/analytics";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,14 @@ export function EstimateForm() {
     state.values?.type === "commercial" ? "commercial" : "residential",
   );
   const v = state.values ?? {};
+
+  // Analytics: count a successful request (fires once per successful submit).
+  useEffect(() => {
+    if (state.status === "success") {
+      trackEvent("generate_lead", { form: "estimate", customer_type: state.values?.type ?? "unknown" });
+    }
+  }, [state]);
+
   // Remount fields after each submit so defaultValue refills them (React resets forms after an action).
   const formKey = JSON.stringify(v);
 

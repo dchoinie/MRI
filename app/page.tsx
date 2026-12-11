@@ -7,6 +7,7 @@ import { LocalTeam } from "@/components/home/local-team"
 import { ProjectsShowcase } from "@/components/home/projects-showcase"
 import { Brands, Reviews } from "@/components/home/social-proof"
 import { WhyMri } from "@/components/home/why-mri"
+import { PageTransition } from "@/components/site/page-transition"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata("/")
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMetadata("/")
  */
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <Hero />
       <StatsStrip />
       <AudiencePaths />
@@ -29,6 +30,6 @@ export default function Home() {
       <Brands />
       <Reviews />
       <LocalTeam />
-    </>
+    </PageTransition>
   )
 }

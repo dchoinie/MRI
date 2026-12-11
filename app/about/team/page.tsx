@@ -19,6 +19,7 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/about/team");
@@ -77,12 +78,12 @@ const team = [
 
 export default function TeamPage() {
   return (
-    <>
+    <PageTransition>
       <Header />
       <Leadership />
       <Crew />
       <Closing />
-    </>
+    </PageTransition>
   );
 }
 

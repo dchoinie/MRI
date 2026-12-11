@@ -28,13 +28,14 @@ import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/site/json-ld";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/residential/plumbing");
 
 export default function PlumbingPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={serviceJsonLd("/residential/plumbing")} />
       <Header />
       <Rooms />
@@ -43,7 +44,7 @@ export default function PlumbingPage() {
       <ShutOff />
       <ProofAndRelated />
       <Questions />
-    </>
+    </PageTransition>
   );
 }
 

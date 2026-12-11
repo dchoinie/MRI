@@ -26,6 +26,7 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/financing");
@@ -33,13 +34,13 @@ export const metadata: Metadata = pageMetadata("/financing");
 // TODO(MRI): financing partner, terms, current promotions and which utilities serve customers (content question 15).
 export default function FinancingPage() {
   return (
-    <>
+    <PageTransition>
       <Header />
       <Guide />
       <Paperwork />
       <Questions />
       <Closing />
-    </>
+    </PageTransition>
   );
 }
 

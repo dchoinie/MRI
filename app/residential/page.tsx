@@ -25,6 +25,7 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { company, emergencyHref, estimateHref, residentialNav } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/site/page-transition";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/residential");
@@ -40,7 +41,7 @@ const problems = [
 
 export default function ResidentialPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         current="Residential"
         eyebrow="For your home"
@@ -84,7 +85,7 @@ export default function ResidentialPage() {
       <Services />
       <Perks />
       <Review />
-    </>
+    </PageTransition>
   );
 }
 
