@@ -22,10 +22,13 @@ export function Reveal({
   return (
     <Component
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      // Same starting state on the server and in the browser (the server can't
+      // know the visitor's motion setting; differing here causes a hydration
+      // mismatch). Reduced-motion visitors get an instant appear, no movement.
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Component>

@@ -146,7 +146,7 @@ function Services() {
           <Tabs defaultValue="repair" orientation="vertical" className="mt-12 flex-col gap-8 lg:flex-row lg:gap-12">
             <TabsList
               variant="line"
-              className="w-full flex-row! gap-2 overflow-x-auto p-0 lg:w-72 lg:shrink-0 lg:flex-col!"
+              className="w-full flex-row! justify-start! gap-2 overflow-x-auto p-0 lg:w-72 lg:shrink-0 lg:flex-col!"
             >
               {services.map(({ value, icon: Icon, label }) => (
                 <TabsTrigger
@@ -232,7 +232,11 @@ function BeforeYouCall() {
           />
           <a
             href={company.phoneHref}
-            className={cn(buttonVariants({ size: "lg" }), "mt-8 h-12 px-6 text-base font-semibold")}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              // Long label: allowed to wrap on narrow phones instead of overflowing.
+              "mt-8 h-auto min-h-12 max-w-full px-6 py-2.5 text-base font-semibold whitespace-normal",
+            )}
           >
             <Phone /> Still not cooling? Call {company.phone}
           </a>
@@ -343,7 +347,10 @@ function Seasons() {
         <Reveal delay={0.15} className="mt-10 text-center">
           <Link
             href="/maintenance-plans"
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 bg-background px-6 text-base font-semibold")}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-auto min-h-12 max-w-full bg-background px-6 py-2.5 text-base font-semibold whitespace-normal",
+            )}
           >
             Get both on a maintenance plan <ArrowRight />
           </Link>

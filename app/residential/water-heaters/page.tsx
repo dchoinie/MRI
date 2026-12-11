@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -240,25 +241,27 @@ function TankVsTankless() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-12 overflow-x-auto rounded-2xl border bg-background shadow-sm">
-            <table className="w-full min-w-[640px] text-left">
+          {/* Phones: each feature becomes a label row above the two answers, so both
+              columns stay visible without sideways scrolling. */}
+          <div className="mt-12 overflow-hidden rounded-2xl border bg-background shadow-sm">
+            <table className="w-full text-left">
               <caption className="sr-only">Tank and tankless water heaters compared</caption>
               <thead>
                 <tr className="border-b">
-                  <th scope="col" className="w-1/4 p-5 lg:p-6">
+                  <th scope="col" className="hidden w-1/4 p-5 sm:table-cell lg:p-6">
                     <span className="sr-only">Feature</span>
                   </th>
-                  <th scope="col" className="p-5 lg:p-6">
-                    <span className="flex items-center gap-3 font-heading text-xl font-bold">
-                      <span className="flex size-10 items-center justify-center rounded-lg bg-ink text-ink-foreground">
+                  <th scope="col" className="w-1/2 p-4 sm:w-auto sm:p-5 lg:p-6">
+                    <span className="flex items-center gap-2 font-heading text-lg font-bold sm:gap-3 sm:text-xl">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink text-ink-foreground sm:size-10">
                         <Heater className="size-5" />
                       </span>
                       Tank
                     </span>
                   </th>
-                  <th scope="col" className="bg-brand-subtle p-5 lg:p-6">
-                    <span className="flex items-center gap-3 font-heading text-xl font-bold">
-                      <span className="flex size-10 items-center justify-center rounded-lg bg-brand text-brand-foreground">
+                  <th scope="col" className="w-1/2 bg-brand-subtle p-4 sm:w-auto sm:p-5 lg:p-6">
+                    <span className="flex items-center gap-2 font-heading text-lg font-bold sm:gap-3 sm:text-xl">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand text-brand-foreground sm:size-10">
                         <Flame className="size-5" />
                       </span>
                       <Tbd note="Confirm whether MRI installs tankless (content question 5)">
@@ -270,13 +273,29 @@ function TankVsTankless() {
               </thead>
               <tbody className="divide-y">
                 {comparison.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row" className="p-5 text-sm font-semibold text-muted-foreground lg:p-6">
-                      {row.label}
-                    </th>
-                    <td className="p-5 lg:p-6">{row.tank}</td>
-                    <td className="bg-brand-subtle/60 p-5 lg:p-6">{row.tankless}</td>
-                  </tr>
+                  <Fragment key={row.label}>
+                    <tr className="border-b-0! bg-muted/50 sm:hidden">
+                      <th
+                        scope="colgroup"
+                        colSpan={2}
+                        className="px-4 pt-3 pb-2 font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+                      >
+                        {row.label}
+                      </th>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="hidden p-5 text-sm font-semibold text-muted-foreground sm:table-cell lg:p-6"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="p-4 align-top text-sm sm:p-5 sm:text-base lg:p-6">{row.tank}</td>
+                      <td className="bg-brand-subtle/60 p-4 align-top text-sm sm:p-5 sm:text-base lg:p-6">
+                        {row.tankless}
+                      </td>
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>

@@ -203,23 +203,34 @@ function Schedule() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-12 overflow-x-auto border bg-background p-6 sm:p-8">
-            <div className="min-w-[640px]">
-              <div className="grid grid-cols-[11rem_1fr] gap-4 border-b pb-3 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          {/* Fits a phone screen (no sideways scroll), so the overlap is visible everywhere. */}
+          <div className="mt-12 border bg-background p-4 sm:p-8">
+            <div>
+              <div className="grid grid-cols-[6.5rem_1fr] gap-3 border-b pb-3 font-mono text-[0.65rem] tracking-widest text-muted-foreground uppercase sm:grid-cols-[11rem_1fr] sm:gap-4 sm:text-xs">
                 <span>Phase</span>
                 <div className="grid grid-cols-12">
                   {Array.from({ length: 12 }).map((_, i) => (
-                    <span key={i} className={cn("text-center", i % 3 !== 0 && "opacity-0")}>
-                      {i % 3 === 0 ? `Wk ${i + 1}` : "."}
+                    <span key={i} className={cn("text-center whitespace-nowrap", i % 3 !== 0 && "opacity-0")}>
+                      {i % 3 === 0 ? (
+                        <>
+                          <span className="hidden sm:inline">Wk </span>
+                          {i + 1}
+                        </>
+                      ) : (
+                        "."
+                      )}
                     </span>
                   ))}
                 </div>
               </div>
               <ol className="mt-2">
                 {phases.map((phase, i) => (
-                  <li key={phase.title} className="grid grid-cols-[11rem_1fr] items-center gap-4 py-2">
-                    <span className="text-sm font-semibold">
-                      <span className="mr-2 font-mono text-xs text-muted-foreground">
+                  <li
+                    key={phase.title}
+                    className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2 sm:grid-cols-[11rem_1fr] sm:gap-4"
+                  >
+                    <span className="text-xs leading-snug font-semibold sm:text-sm">
+                      <span className="mr-2 hidden font-mono text-xs text-muted-foreground sm:inline">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {phase.title}

@@ -433,7 +433,7 @@ function Lennox() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -right-3 -bottom-5 rotate-2 rounded-xl bg-brand px-5 py-4 text-brand-foreground shadow-lg sm:-right-6">
+          <div className="absolute -right-3 -bottom-5 rotate-2 rounded-xl bg-brand px-5 py-4 text-brand-foreground shadow-lg lg:-right-6">
             <p className="text-xs font-semibold tracking-wider uppercase opacity-85">
               Authorized
             </p>

@@ -286,16 +286,17 @@ function Coverage() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-12 overflow-x-auto border bg-background">
-            <table className="w-full min-w-[560px] text-left">
+          {/* Fits a phone screen: task names wrap and the check columns narrow. */}
+          <div className="mt-12 border bg-background">
+            <table className="w-full text-left">
               <caption className="sr-only">Typical maintenance tasks by system</caption>
               <thead>
-                <tr className="border-b bg-muted/60 font-mono text-xs tracking-widest uppercase">
-                  <th scope="col" className="px-6 py-4 font-medium text-muted-foreground">
+                <tr className="border-b bg-muted/60 font-mono text-[0.65rem] tracking-normal uppercase sm:text-xs sm:tracking-widest">
+                  <th scope="col" className="px-4 py-4 font-medium text-muted-foreground sm:px-6">
                     Task
                   </th>
                   {systems.map((system) => (
-                    <th key={system} scope="col" className="w-28 px-4 py-4 text-center font-medium">
+                    <th key={system} scope="col" className="w-18 px-1 py-4 text-center font-medium sm:w-28 sm:px-4">
                       {system}
                     </th>
                   ))}
@@ -304,7 +305,7 @@ function Coverage() {
               <tbody className="divide-y">
                 {tasks.map((row) => (
                   <tr key={row.task}>
-                    <th scope="row" className="px-6 py-4 font-medium">
+                    <th scope="row" className="px-4 py-4 text-sm font-medium sm:px-6 sm:text-base">
                       {row.tbd ? (
                         <Tbd note="Confirm MRI offers this (content question 5)">{row.task}</Tbd>
                       ) : (
@@ -312,7 +313,7 @@ function Coverage() {
                       )}
                     </th>
                     {systems.map((system) => (
-                      <td key={system} className="px-4 py-4 text-center">
+                      <td key={system} className="px-1 py-4 text-center sm:px-4">
                         {row.covers.includes(system) ? (
                           <Check className="mx-auto size-5 text-brand" strokeWidth={3} aria-label="Included" />
                         ) : (
