@@ -11,8 +11,9 @@ export const metadata: Metadata = pageMetadata("/privacy");
 
 /*
  * TODO(MRI): this is a plain-language draft, not legal advice. MRI (and its
- * lawyer, if it has one) should review it before launch. Update it once we know
- * where form submissions go and whether the site uses analytics.
+ * lawyer, if it has one) should review it before launch. It assumes hosting on
+ * Vercel, form delivery through Resend, Google reCAPTCHA on forms and Google
+ * Analytics; update it if any of those change.
  */
 const sections = [
   {
@@ -26,9 +27,9 @@ const sections = [
           description of the work.
         </p>
         <p>
-          Like most websites, our hosting provider may also record basic technical information when
-          you visit, such as your browser type and IP address.{" "}
-          <Tbd note="Name the hosting provider once chosen">Hosting TBD</Tbd>
+          Like most websites, this site&apos;s host, Vercel, records basic technical information
+          when you visit, such as your browser type, the page you asked for and your IP address. This
+          keeps the site running and secure.
         </p>
       </>
     ),
@@ -70,6 +71,36 @@ const sections = [
     ),
   },
   {
+    id: "spam-protection",
+    title: "Spam protection",
+    body: (
+      <p>
+        Our forms use Google reCAPTCHA to tell real people from automated spam. To do that,
+        reCAPTCHA collects information about your device and how you use the page, such as your IP
+        address and mouse and keyboard activity, and sends it to Google. Its use is subject to
+        Google&apos;s{" "}
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-foreground underline"
+        >
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a
+          href="https://policies.google.com/terms"
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-foreground underline"
+        >
+          Terms of Service
+        </a>
+        .
+      </p>
+    ),
+  },
+  {
     id: "how-we-use-it",
     title: "How we use it",
     body: (
@@ -84,12 +115,27 @@ const sections = [
     id: "who-we-share-it-with",
     title: "Who we share it with",
     body: (
-      <p>
-        We share your information only with the people and services we need to do the job or run
-        this website, such as the service that delivers form submissions to our office, or a
-        financing partner if you ask to apply for financing.{" "}
-        <Tbd note="Form delivery service and any third parties">Providers TBD</Tbd>
-      </p>
+      <>
+        <p>
+          We share your information only with the people and services we need to do the job or run
+          this website:
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <span className="font-medium text-foreground">Vercel</span>, which hosts this website.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Resend</span>, which delivers the forms
+            you send us to our office by email.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Google</span>, for reCAPTCHA spam
+            protection, Google Analytics and embedded maps.
+          </li>
+          <li>A financing partner, only if you ask to apply for financing.</li>
+        </ul>
+        <p>These services handle your information under their own privacy policies.</p>
+      </>
     ),
   },
   {
@@ -97,8 +143,8 @@ const sections = [
     title: "Cookies",
     body: (
       <p>
-        Google Analytics uses cookies to tell new visits from returning ones. This site
-        doesn&apos;t use advertising cookies.{" "}
+        Google Analytics uses cookies to tell new visits from returning ones, and reCAPTCHA may set
+        a cookie to help tell people from bots. This site doesn&apos;t use advertising cookies.{" "}
         <Tbd note="Stays true only if Google signals and ads features are left off in GA">
           Confirm at GA setup
         </Tbd>{" "}
