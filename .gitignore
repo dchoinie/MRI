@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scrape of the old site (reference only)
+/scrape/
+
+# planning docs (local only)
+/docs/
