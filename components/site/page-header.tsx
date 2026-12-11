@@ -24,6 +24,10 @@ export type HeaderAction = {
  * Each page picks the buttons, points and photo (or `aside` panel) that fit
  * what it's for.
  *
+ * `variant="commercial"` swaps the residential red glow for a blueprint grid,
+ * shows the eyebrow as a drawing-label tag, and adds an optional `stats`
+ * spec strip along the bottom, so commercial pages read as their own section.
+ *
  * `overlap` renders content (e.g. a triage bar) that straddles the band's
  * bottom edge, so the page can lead into its first section.
  */
@@ -41,6 +45,8 @@ export function PageHeader({
   imagePosition = "center",
   aside,
   overlap,
+  variant = "residential",
+  stats,
 }: {
   /** Ancestors of the current page; Home is included by default. */
   crumbs?: Crumb[];
@@ -58,34 +64,66 @@ export function PageHeader({
   /** Custom right-hand panel, used instead of a photo. */
   aside?: React.ReactNode;
   overlap?: React.ReactNode;
+  variant?: "residential" | "commercial";
+  /** Commercial only: key figures shown as a spec strip along the bottom. */
+  stats?: { value: React.ReactNode; label: string }[];
 }) {
+  const commercial = variant === "commercial";
+
   return (
     <section className="relative">
       <div className="relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -left-40 -z-10 size-[560px] rounded-full bg-brand/25 blur-3xl"
-        />
+        {commercial ? (
+          <>
+            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-brand" />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(1_0_0/5%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(1_0_0/5%)_1px,transparent_1px)] bg-size-[48px_48px] mask-[linear-gradient(to_bottom,black_40%,transparent)]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(1_0_0/2.5%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(1_0_0/2.5%)_1px,transparent_1px)] bg-size-[12px_12px] mask-[linear-gradient(to_bottom,black_30%,transparent)]"
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -left-40 -z-10 size-[560px] rounded-full bg-brand/25 blur-3xl"
+          />
+        )}
         <div
           className={cn(
             "mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 sm:px-6 lg:gap-16 lg:px-8 lg:pt-10",
             (image || aside) && "lg:grid-cols-[1.15fr_1fr]",
-            overlap ? "pb-32 lg:pb-36" : "pb-14 lg:pb-20",
+            overlap
+              ? "pb-32 lg:pb-36"
+              : commercial && stats
+                ? "pb-12 lg:pb-16"
+                : "pb-14 lg:pb-20",
           )}
         >
           <Reveal className={cn(!image && !aside && "max-w-3xl")}>
             <Breadcrumbs tone="dark" crumbs={crumbs} current={current} />
 
-            {eyebrow && (
-              <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-wider text-brand-light uppercase">
-                {Icon && <Icon className="size-4" />}
-                {eyebrow}
-              </p>
-            )}
+            {eyebrow &&
+              (commercial ? (
+                <p className="mt-8 inline-flex items-center border border-ink-border font-mono text-xs font-medium tracking-widest uppercase">
+                  <span className="flex items-center gap-2 bg-brand px-3 py-1.5 text-brand-foreground">
+                    {Icon && <Icon className="size-3.5" />}
+                    Commercial
+                  </span>
+                  <span className="px-3 py-1.5 text-ink-muted">{eyebrow}</span>
+                </p>
+              ) : (
+                <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-wider text-brand-light uppercase">
+                  {Icon && <Icon className="size-4" />}
+                  {eyebrow}
+                </p>
+              ))}
             <h1
               className={cn(
                 "text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl",
-                eyebrow ? "mt-3" : "mt-8",
+                eyebrow ? (commercial ? "mt-5" : "mt-3") : "mt-8",
               )}
             >
               {title}
@@ -133,6 +171,31 @@ export function PageHeader({
           )}
           {!image && aside && <Reveal delay={0.15}>{aside}</Reveal>}
         </div>
+
+        {commercial && stats && stats.length > 0 && (
+          <div className="border-t border-ink-border">
+            <dl className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+              {stats.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className={cn(
+                    "flex flex-col-reverse gap-1 py-6 pr-4",
+                    i % 2 === 1 && "border-l border-ink-border pl-4 sm:pl-6",
+                    i >= 2 && "border-t border-ink-border lg:border-t-0",
+                    i === 2 && "lg:border-l lg:pl-6",
+                  )}
+                >
+                  <dt className="font-mono text-xs tracking-widest text-ink-muted uppercase">
+                    {stat.label}
+                  </dt>
+                  <dd className="font-heading text-2xl font-extrabold sm:text-3xl">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </div>
 
       {overlap && (

@@ -1,22 +1,12 @@
 import Link from "next/link"
-import { ArrowRight, Building2, Church, GraduationCap, HeartPulse, Hotel, ShoppingBag, UtensilsCrossed } from "lucide-react"
+import { ArrowRight, Building2 } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Reveal } from "@/components/site/reveal"
 import { SectionHeading } from "@/components/site/section-heading"
-import { featuredClients, projectSectors } from "@/lib/projects"
+import { featuredClients, projectSectors, sectorIcons } from "@/lib/projects"
 import { company } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
-
-const sectorIcons: Record<string, typeof Building2> = {
-  schools: GraduationCap,
-  "health-care": HeartPulse,
-  retail: ShoppingBag,
-  commercial: Building2,
-  "hotels-apartments": Hotel,
-  restaurants: UtensilsCrossed,
-  churches: Church,
-}
 
 export function ProjectsShowcase() {
   return (
@@ -36,7 +26,7 @@ export function ProjectsShowcase() {
             />
           </Reveal>
           <Reveal delay={0.1} className="flex shrink-0 gap-3">
-            <Link href="/projects" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 font-semibold")}>
+            <Link href="/commercial/projects" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 font-semibold")}>
               View projects <ArrowRight />
             </Link>
             <Link
@@ -56,7 +46,7 @@ export function ProjectsShowcase() {
               <li key={sector.slug}>
                 <Reveal delay={0.04 * i} className="h-full">
                   <Link
-                    href={`/projects?sector=${sector.slug}`}
+                    href={`/commercial/projects?sector=${sector.slug}#directory`}
                     className="group flex h-full flex-col rounded-xl border p-4 transition-colors hover:border-brand hover:bg-brand-subtle"
                   >
                     <Icon className="size-6 text-brand" />

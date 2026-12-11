@@ -89,7 +89,7 @@ export const commercialNav: NavGroup = {
     { title: "Commercial HVAC", href: "/commercial/hvac", description: "Install, replace & retrofit", icon: Fan },
     { title: "Design-Build", href: "/commercial/design-build", description: "Start-to-finish solutions", icon: DraftingCompass },
     { title: "Service Agreements", href: "/commercial/service-agreements", description: "Preventive maintenance", icon: ClipboardCheck },
-    { title: "Projects", href: "/projects", description: "Schools, health care, retail & more", icon: Building2 },
+    { title: "Projects", href: "/commercial/projects", description: "Schools, health care, retail & more", icon: Building2 },
   ],
   cta: { title: "Request a bid", href: "/commercial/request-a-bid", icon: FileUp },
 }
@@ -122,7 +122,7 @@ export const isNavGroup = (item: NavGroup | NavLink): item is NavGroup =>
 export const footerCompanyLinks: NavLink[] = [
   { title: "About MRI", href: "/about" },
   { title: "Our Team", href: "/about/team" },
-  { title: "Projects", href: "/projects" },
+  { title: "Projects", href: "/commercial/projects" },
   { title: "Maintenance Plans", href: "/maintenance-plans" },
   { title: "Financing & Rebates", href: "/financing" },
   { title: "Service Area", href: "/service-area" },

@@ -1,3 +1,6 @@
+import type { LucideIcon } from "lucide-react"
+import { Building2, Church, GraduationCap, HeartPulse, Hotel, ShoppingBag, UtensilsCrossed } from "lucide-react"
+
 /**
  * Past commercial clients, copied verbatim from mrimankato.com/new-projects/ (scraped 10 Dec 2026).
  * TODO(MRI): confirm the list; some businesses have closed or rebranded (content question 16).
@@ -137,3 +140,14 @@ export const totalClients = projectSectors.reduce((n, s) => n + s.clients.length
 export const featuredClients = projectSectors.flatMap((s) =>
   s.clients.filter((c) => c.featured).map((c) => c.name)
 )
+
+/** Icon for each sector slug; falls back to a generic building. */
+export const sectorIcons: Record<string, LucideIcon> = {
+  schools: GraduationCap,
+  "health-care": HeartPulse,
+  retail: ShoppingBag,
+  commercial: Building2,
+  "hotels-apartments": Hotel,
+  restaurants: UtensilsCrossed,
+  churches: Church,
+}
