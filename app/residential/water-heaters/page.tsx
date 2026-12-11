@@ -22,16 +22,15 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Water Heater Repair and Replacement in Mankato, MN",
-  description:
-    "Water heater repair and replacement in Mankato, MN. MRI installs A.O. Smith and State water heaters, helps you find Energy Star models that qualify for rebates, and offers 24/7 emergency service for leaks.",
-};
+export const metadata: Metadata = pageMetadata("/residential/water-heaters");
 
 export default function WaterHeatersPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/water-heaters")} />
       <Header />
       <WarningSigns />
       <TankVsTankless />

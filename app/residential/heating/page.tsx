@@ -26,16 +26,15 @@ import { PageHeader } from "@/components/site/page-header";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Furnace & Heat Pump Repair and Replacement in Mankato, MN",
-  description:
-    "Furnace and heat pump repair, replacement and tune-ups in Mankato, MN. MRI is a Lennox authorized dealer offering free estimates on new systems, rebate paperwork help and 24/7 emergency service.",
-};
+export const metadata: Metadata = pageMetadata("/residential/heating");
 
 export default function HeatingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/heating")} />
       <Hero />
       <Services />
       <Signs />

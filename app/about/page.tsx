@@ -21,12 +21,9 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About MRI",
-  description:
-    "Mechanical Resources, Inc. is a Mankato plumbing, heating and cooling contractor focused on long-term relationships with homeowners, businesses and general contractors. Licensed, bonded and insured, with award-winning safety.",
-};
+export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (

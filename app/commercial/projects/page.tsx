@@ -12,12 +12,9 @@ import { DirectoryView, ProjectDirectory } from "@/components/projects/project-d
 import { company } from "@/lib/site-config";
 import { featuredClients, projectSectors, totalClients } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial Projects",
-  description:
-    "Commercial plumbing and HVAC projects by MRI across Southern Minnesota: schools, clinics, retail, offices, hotels and apartments, restaurants and churches.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/projects");
 
 const bidHref = "/commercial/request-a-bid";
 

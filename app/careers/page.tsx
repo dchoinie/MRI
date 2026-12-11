@@ -7,12 +7,9 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { company } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description:
-    "Careers at Mechanical Resources, Inc. in Mankato, MN. We don't have open positions right now, but we're always glad to hear from skilled plumbers and HVAC technicians.",
-};
+export const metadata: Metadata = pageMetadata("/careers");
 
 /*
  * No openings for now. When MRI is hiring, replace the "no open positions" panel

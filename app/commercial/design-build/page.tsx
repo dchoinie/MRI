@@ -21,16 +21,15 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Design-Build Mechanical Contractor in Mankato, MN",
-  description:
-    "Design-build plumbing and HVAC for commercial projects in Southern Minnesota. MRI designs, prices and installs your mechanical systems under one contract, from the first plan to the final inspection, fitted to your needs and budget.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/design-build");
 
 export default function DesignBuildPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/commercial/design-build")} />
       <Header />
       <WhatChanges />
       <Schedule />

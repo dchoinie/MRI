@@ -28,17 +28,16 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial HVAC & Plumbing Service Agreements in Mankato, MN",
-  description:
-    "Preventive maintenance agreements for commercial heating, cooling and plumbing in Southern Minnesota. Scheduled visits, records of every inspection and 24/7 emergency service from MRI.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/service-agreements");
 
 // TODO(MRI): everything about plan contents, visit frequency and perks needs confirming (content question 14).
 export default function ServiceAgreementsPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/commercial/service-agreements")} />
       <Header />
       <TwoPaths />
       <Coverage />

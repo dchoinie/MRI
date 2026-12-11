@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { AudiencePaths } from "@/components/home/audience-paths"
 import { EmergencyBand } from "@/components/home/emergency-band"
 import { FinancingMaintenance } from "@/components/home/financing-maintenance"
@@ -6,6 +7,9 @@ import { LocalTeam } from "@/components/home/local-team"
 import { ProjectsShowcase } from "@/components/home/projects-showcase"
 import { Brands, Reviews } from "@/components/home/social-proof"
 import { WhyMri } from "@/components/home/why-mri"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata("/")
 
 /**
  * Home page. Order follows the content plan: who we are → which path is yours →

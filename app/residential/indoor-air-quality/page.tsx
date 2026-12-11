@@ -24,16 +24,15 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Indoor Air Quality: Filtration & Humidity Control in Mankato, MN",
-  description:
-    "Whole-home air filtration, humidifiers and dehumidifiers from Lennox Healthy Climate, installed by MRI in Mankato, MN. Cleaner air and balanced humidity through Minnesota winters and summers.",
-};
+export const metadata: Metadata = pageMetadata("/residential/indoor-air-quality");
 
 export default function IndoorAirQualityPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/indoor-air-quality")} />
       <Header />
       <TwoSeasons />
       <Solutions />

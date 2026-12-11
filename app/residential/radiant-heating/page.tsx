@@ -27,17 +27,16 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "In-Floor Radiant Heating in Mankato, MN",
-  description:
-    "In-floor radiant heating by Uponor for basements, bathrooms, garages and new homes in Mankato, MN. Quiet, even, draft-free heat designed and installed by MRI.",
-};
+export const metadata: Metadata = pageMetadata("/residential/radiant-heating");
 
 // TODO(MRI): confirm radiant services offered, e.g. retrofits, garages, snow melt (content question 5).
 export default function RadiantHeatingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/radiant-heating")} />
       <Header />
       <HowItFeels />
       <WhereItWorks />

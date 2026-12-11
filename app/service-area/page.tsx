@@ -8,12 +8,9 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Service Area",
-  description:
-    "MRI serves homes and businesses in Mankato and the surrounding southern Minnesota area with plumbing, heating and cooling.",
-};
+export const metadata: Metadata = pageMetadata("/service-area");
 
 /*
  * TODO(MRI): the full list of towns and counties served (content question 6),

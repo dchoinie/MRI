@@ -25,12 +25,9 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { company, emergencyHref, estimateHref, residentialNav } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Home Plumbing, Heating & Cooling Services",
-  description:
-    "Residential heating, cooling, plumbing, water heaters, in-floor heat and indoor air quality in Mankato, MN. Free estimates on new systems, rebate paperwork help and 24/7 emergency service.",
-};
+export const metadata: Metadata = pageMetadata("/residential");
 
 /** Symptom → service shortcuts for the header panel. */
 const problems = [

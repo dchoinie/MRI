@@ -29,18 +29,17 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
 import { projectSectors } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial HVAC Installation, Replacement & Retrofits in Mankato, MN",
-  description:
-    "Commercial heating, cooling and ventilation for schools, clinics, retail, restaurants, hotels and churches across Southern Minnesota. Installation, replacement, retrofits and service agreements from MRI.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/hvac");
 
 const bidHref = "/commercial/request-a-bid";
 
 export default function CommercialHvacPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/commercial/hvac")} />
       <Header />
       <Lifecycle />
       <Buildings />

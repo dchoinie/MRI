@@ -20,11 +20,9 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { Tbd } from "@/components/site/section-heading";
 import { company, emergencyHref } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: `Contact Mechanical Resources, Inc. in Mankato, MN. Call ${company.phone}, request an estimate online, or visit us at ${company.address.street}. 24-hour emergency service available.`,
-};
+export const metadata: Metadata = pageMetadata("/contact");
 
 const address = `${company.address.street}, ${company.address.city}, ${company.address.state} ${company.address.zip}`;
 

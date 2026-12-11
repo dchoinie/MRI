@@ -19,17 +19,16 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Maintenance Plans",
-  description:
-    "Routine maintenance plans for your furnace, air conditioner and plumbing from MRI in Mankato, MN. Keep your systems efficient and catch small problems before they become costly repairs.",
-};
+export const metadata: Metadata = pageMetadata("/maintenance-plans");
 
 // TODO(MRI): what plans include, visit frequency, perks and pricing (content question 14).
 export default function MaintenancePlansPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/maintenance-plans")} />
       <PageHeader
         current="Maintenance Plans"
         eyebrow="Maintenance plans"

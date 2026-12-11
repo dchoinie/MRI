@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { JsonLd } from "@/components/site/json-ld"
 import { cn } from "@/lib/utils"
 
 export type Faq = { question: string; answer: string }
@@ -34,10 +35,7 @@ export function FaqList({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={structuredData} />
       {layout === "grid" ? (
         <dl className={cn("grid gap-x-12 gap-y-10 md:grid-cols-2", className)}>
           {faqs.map((faq) => (

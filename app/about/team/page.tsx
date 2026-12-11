@@ -19,12 +19,9 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Team",
-  description:
-    "Meet the managers behind Mechanical Resources, Inc. in Mankato, MN: decades of plumbing, HVAC, estimating and project management experience.",
-};
+export const metadata: Metadata = pageMetadata("/about/team");
 
 /*
  * Bios from the current Management page (edited Jul 2026), lightly rewritten.

@@ -4,11 +4,9 @@ import { ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Mechanical Resources, Inc. handles the information you share through this website.",
-};
+export const metadata: Metadata = pageMetadata("/privacy");
 
 /*
  * TODO(MRI): this is a plain-language draft, not legal advice. MRI (and its

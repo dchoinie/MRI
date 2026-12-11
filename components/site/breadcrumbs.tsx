@@ -1,9 +1,14 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 
+import { JsonLd } from "@/components/site/json-ld"
+import { breadcrumbJsonLd } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-/** Breadcrumb trail for inner pages. Layout and styling around it are up to each page. */
+/**
+ * Breadcrumb trail for inner pages, plus matching BreadcrumbList structured data
+ * so search results can show the trail. Layout and styling are up to each page.
+ */
 export function Breadcrumbs({
   crumbs,
   current,
@@ -17,6 +22,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
+      <JsonLd data={breadcrumbJsonLd(crumbs, current)} />
       <ol
         className={cn(
           "flex flex-wrap items-center gap-1.5 text-sm",

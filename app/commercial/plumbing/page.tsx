@@ -24,18 +24,17 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
 import { projectSectors } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial Plumbing Contractor in Mankato, MN",
-  description:
-    "Commercial plumbing for new construction, remodels and additions across Southern Minnesota. MRI partners with general contractors on schools, health care, retail, restaurants, hotels and churches.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/plumbing");
 
 const bidHref = "/commercial/request-a-bid";
 
 export default function CommercialPlumbingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/commercial/plumbing")} />
       <Header />
       <Scope />
       <ProjectTypes />

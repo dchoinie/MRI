@@ -27,16 +27,15 @@ import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Plumbing Repair, Fixtures & Faucets in Mankato, MN",
-  description:
-    "Residential plumbing in Mankato, MN: leak and pipe repairs, toilets, faucets and fixtures from Kohler, Moen and Delta, and plumbing for remodels. Licensed, bonded and insured with 24/7 emergency service.",
-};
+export const metadata: Metadata = pageMetadata("/residential/plumbing");
 
 export default function PlumbingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/plumbing")} />
       <Header />
       <Rooms />
       <Repairs />

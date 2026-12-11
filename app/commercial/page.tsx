@@ -9,12 +9,9 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { commercialNav, company } from "@/lib/site-config";
 import { featuredClients, projectSectors, sectorIcons, totalClients } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial Plumbing & HVAC Contractor",
-  description:
-    "Mechanical contractor for Southern Minnesota's general contractors and businesses: commercial plumbing, HVAC, design-build and service agreements for new construction, remodels and additions.",
-};
+export const metadata: Metadata = pageMetadata("/commercial");
 
 const bidHref = "/commercial/request-a-bid";
 

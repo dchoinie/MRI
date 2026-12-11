@@ -30,16 +30,15 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { type Faq, FaqList } from "@/components/services/faq-list";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Plumbing & HVAC for New Homes and Remodels in Mankato, MN",
-  description:
-    "Plumbing, heating, cooling and in-floor heat for new homes, additions, basement finishes and remodels in Mankato, MN. Free estimates from MRI, working with you or your builder.",
-};
+export const metadata: Metadata = pageMetadata("/residential/new-homes-remodels");
 
 export default function NewHomesRemodelsPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/new-homes-remodels")} />
       <Header />
       <ProjectTypes />
       <Timeline />

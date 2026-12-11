@@ -19,16 +19,16 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading, Tbd } from "@/components/site/section-heading";
 import { company, estimateHref } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "24/7 Emergency Plumbing & Heating Service",
-  description: `Plumbing or heating emergency in the Mankato area? Call MRI 24/7 at ${company.emergencyPhone}. What to do for no heat, burst pipes, water heater leaks and more while you wait.`,
-};
+export const metadata: Metadata = pageMetadata("/emergency");
 
 // TODO(MRI): who 24/7 service covers, any after-hours number or fee (content question 10).
 export default function EmergencyPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/emergency")} />
       <PageHeader
         current="Emergency Service"
         eyebrow="24/7 emergency service"

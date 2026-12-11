@@ -30,16 +30,15 @@ import { PageHeader } from "@/components/site/page-header"
 import { type Faq, FaqList } from "@/components/services/faq-list"
 import { company, estimateHref } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
+import { JsonLd } from "@/components/site/json-ld"
+import { pageMetadata, serviceJsonLd } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Central Air Conditioning Repair and Replacement in Mankato, MN",
-  description:
-    "Central air conditioner repair, replacement and tune-ups in Mankato, MN. MRI is a Lennox authorized dealer offering free estimates on new systems and help with Energy Star rebates.",
-}
+export const metadata: Metadata = pageMetadata("/residential/cooling")
 
 export default function CoolingPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd("/residential/cooling")} />
       <Hero />
       <BeforeYouCall />
       <Services />

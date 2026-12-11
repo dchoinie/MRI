@@ -6,12 +6,9 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { Tbd } from "@/components/site/section-heading";
 import { company } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request a Bid",
-  description:
-    "General contractors and owners: send plans and specs to Mechanical Resources, Inc. for a commercial plumbing or HVAC bid in Southern Minnesota.",
-};
+export const metadata: Metadata = pageMetadata("/commercial/request-a-bid");
 
 export default function RequestBidPage() {
   return (
